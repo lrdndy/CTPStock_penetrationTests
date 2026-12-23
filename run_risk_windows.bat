@@ -13,9 +13,9 @@ call run_windows.bat --test risk --risk-action settings
 exit /b %ERRORLEVEL%
 
 :trigger
-call run_windows.bat --test risk --risk-action trigger --confirm TRIGGER_DAILY_ORDER_LIMIT
+call run_windows.bat --test risk --risk-action trigger
 exit /b %ERRORLEVEL%
 
 :trigger_second
-call run_windows.bat --test risk --risk-action trigger-second --confirm TRIGGER_SECOND_ORDER_LIMIT
+call run_windows.bat --test risk --risk-action trigger-second
 exit /b %ERRORLEVEL%

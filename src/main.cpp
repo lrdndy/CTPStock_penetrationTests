@@ -44,6 +44,9 @@ using Clock = std::chrono::steady_clock; // 超时用单调时钟，避免系统
 constexpr const char* kVersion = "v0.5.0";
 constexpr const char* kTraderFront = "tcp://101.226.254.157:32205";
 constexpr const char* kMdFront = "tcp://101.226.254.157:32213";
+// 看穿测试仿真系统（次席）外网电信地址；联通线路 58.246.233.226 可按需切换。
+constexpr const char* kPenTraderFront = "tcp://101.230.76.65:61205";
+constexpr const char* kPenMdFront = "tcp://101.230.76.65:61213";
 
 struct Config {
     std::string broker = "1000", user = "887120202987", investor;
@@ -254,8 +257,10 @@ Config readConfig(const std::string& path, Secrets& secret) {
     }
     if (c.investor.empty()) c.investor = c.user;
     // 本项目固定评测前置和 BrokerID，防止配置误指向生产或其他环境。
-    if (c.broker != "1000" || c.trader != kTraderFront || c.md != kMdFront)
-        throw std::runtime_error("This project permits only BrokerID 1000 and the supplied evaluation fronts.");
+    const bool evaluationOk = c.broker == "1000" && c.trader == kTraderFront && c.md == kMdFront;
+    const bool penetrationOk = c.broker == "8888" && c.trader == kPenTraderFront && c.md == kPenMdFront;
+    if (!evaluationOk && !penetrationOk)
+        throw std::runtime_error("This project permits only the supplied evaluation fronts (BrokerID 1000) and penetration-simulation fronts (BrokerID 8888).");
     return c;
 }
 

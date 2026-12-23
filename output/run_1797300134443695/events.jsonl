@@ -1,0 +1,3 @@
+{"time":"2026-12-15T10:02:14+08:00","event":"PROGRAM version=v0.5.0 test=manual-order"}
+{"time":"2026-12-15T10:02:14+08:00","event":"FATAL This project permits only the supplied evaluation fronts (BrokerID 1000) and penetration-simulation fronts (BrokerID 8888)."}
+{"time":"2026-12-15T10:02:14+08:00","event":"RESULT test=manual-order status=FAIL This project permits only the supplied evaluation fronts (BrokerID 1000) and penetration-simulation fronts (BrokerID 8888)."}

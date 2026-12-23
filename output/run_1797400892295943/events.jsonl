@@ -1,0 +1,3 @@
+{"time":"2026-12-16T14:01:32+08:00","event":"PROGRAM version=v0.5.0 test=change-password"}
+{"time":"2026-12-16T14:01:36+08:00","event":"FATAL New password must be 8 to 40 printable ASCII characters."}
+{"time":"2026-12-16T14:01:36+08:00","event":"RESULT test=change-password status=FAIL New password must be 8 to 40 printable ASCII characters."}

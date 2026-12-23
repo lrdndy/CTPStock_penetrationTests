@@ -1,0 +1,2 @@
+InstrumentID,ExchangeID,OptionsType,UnderlyingInstrID,ExpireDate,StrikePrice,PriceTick,IsTrading,MaxLimitOrderVolume,MinLimitOrderVolume,VolumeMultiple
+10012545,SSE,49,510300,20261223,4,0.0001,1,50,1,10000

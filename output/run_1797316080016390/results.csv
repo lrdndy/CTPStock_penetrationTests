@@ -1,0 +1,3 @@
+test,status,detail
+"manual-order","FAIL","fill goal not reached; remaining quantity canceled"
+"manual-order","SKIP","order result failed; see log"

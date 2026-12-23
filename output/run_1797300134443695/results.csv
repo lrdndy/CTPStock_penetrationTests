@@ -1,0 +1,2 @@
+test,status,detail
+"manual-order","FAIL","This project permits only the supplied evaluation fronts (BrokerID 1000) and penetration-simulation fronts (BrokerID 8888)."

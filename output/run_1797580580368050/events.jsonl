@@ -1,0 +1,5 @@
+{"time":"2026-12-18T15:56:20+08:00","event":"PROGRAM version=v0.5.0 test=connect"}
+{"time":"2026-12-18T15:56:20+08:00","event":"TRADER stage=connect START request_id=0 timeout_seconds=30"}
+{"time":"2026-12-18T15:56:50+08:00","event":"TRADER stage=connect request_id=0 status=FAIL stage timeout; late replies ignored; no application retry"}
+{"time":"2026-12-18T15:56:50+08:00","event":"FATAL Trader front connection failed."}
+{"time":"2026-12-18T15:56:50+08:00","event":"RESULT test=connect status=FAIL Trader front connection failed."}

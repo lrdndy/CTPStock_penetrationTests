@@ -6,7 +6,7 @@ if not exist build\bin\ctp_stock_connect.exe (
   echo ERROR: Run build_windows.bat first.
   exit /b 1
 )
-build\bin\ctp_stock_connect.exe --config config\connection.ini %*
+build\bin\ctp_stock_connect.exe %*
 set "CTP_EXIT=%ERRORLEVEL%"
 echo.
 echo Process exit code: %CTP_EXIT%

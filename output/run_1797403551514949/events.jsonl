@@ -1,0 +1,40 @@
+{"time":"2026-12-16T14:45:51+08:00","event":"PROGRAM version=v0.5.0 test=today-orders"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER stage=connect START request_id=0 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER CALLBACK OnFrontConnected"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER stage=connect request_id=0 status=PASS front connected"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER stage=authenticate START request_id=1 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER request_id=1 immediate_rc=0 (submission only)"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER CALLBACK OnRspAuthenticate callback_request_id=1 is_last=1 ErrorID=0 ErrorMsg=正确"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER stage=authenticate request_id=1 status=PASS final response received"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER LOGIN_START user=6641016424 broker=8888 app_id=client_LYS_1.0"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER stage=login START request_id=2 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:51+08:00","event":"TRADER request_id=2 immediate_rc=0 (submission only)"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER CALLBACK OnRspUserLogin callback_request_id=2 is_last=1 ErrorID=0 ErrorMsg=正确"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER stage=login request_id=2 status=PASS final response received"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER LOGIN_OK user=6641016424 broker=8888 trading_day=20261216 login_time=14:45:58 front_id=3 session_id=864944156"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER stage=settlement-confirm START request_id=4 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER request_id=4 immediate_rc=0 (submission only)"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER CALLBACK OnRspSettlementInfoConfirm callback_request_id=4 is_last=1 ErrorID=0 ErrorMsg=正确"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER stage=settlement-confirm request_id=4 status=PASS final response received"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER stage=query-account START request_id=3 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER request_id=3 immediate_rc=0 (submission only)"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER CALLBACK OnRspQryTradingAccount callback_request_id=3 is_last=1 RspInfo=NULL"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER stage=query-account request_id=3 status=PASS final response received"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER account_query_rows=1"}
+{"time":"2026-12-16T14:45:52+08:00","event":"TRADER account=6641016424 currency=CNY balance=2017423.00 available=1837087.00"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD stage=connect START request_id=0 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD CALLBACK OnFrontConnected"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD stage=connect request_id=0 status=PASS front connected"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD LOGIN_START user=6641016424 broker=8888"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD stage=login START request_id=1 timeout_seconds=30"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD request_id=1 immediate_rc=0 (submission only)"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD CALLBACK OnRspUserLogin callback_request_id=0 is_last=1 ErrorID=0 ErrorMsg=CTP:No Error"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD stage=login request_id=1 status=PASS final response received; callback_request_id=0 accepted for MD compatibility"}
+{"time":"2026-12-16T14:45:52+08:00","event":"MD LOGIN_OK user= broker= trading_day=20261216 login_time= front_id=0 session_id=0"}
+{"time":"2026-12-16T14:45:52+08:00","event":"CONFIG app_id=client_LYS_1.0 investor_id=6641016424"}
+{"time":"2026-12-16T14:45:52+08:00","event":"RISK CONFIG rule=daily_max_order_count configured_limit=10000 unit=orders counting_rule=ReqOrderInsert_attempts period=trading_day"}
+{"time":"2026-12-16T14:45:52+08:00","event":"RISK CONFIG rule=per_second_max_order_count configured_limit=6 unit=orders_per_second window_ms=1000 window=ROLLING"}
+{"time":"2026-12-16T14:45:53+08:00","event":"TRADER CALLBACK OnRspQryOrder callback_request_id=100 is_last=1 RspInfo=NULL"}
+{"time":"2026-12-16T14:45:54+08:00","event":"TRADER CALLBACK OnRspQryTrade callback_request_id=101 is_last=1 RspInfo=NULL"}
+{"time":"2026-12-16T14:45:54+08:00","event":"TODAY_ORDERS orders=0 trades=0"}
+{"time":"2026-12-16T14:45:54+08:00","event":"RESULT test=today-orders status=PASS order/trade query completed"}

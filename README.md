@@ -35,19 +35,38 @@ D:\projects\CTPStockConnectivity\sdk\win64\soptthostmduserapi_se.dll
 ```powershell
 cd D:\projects\CTPStockConnectivity
 .\build_windows.bat
-Copy-Item config\connection.local.ini.example config\connection.local.ini
-notepad config\connection.local.ini
+Copy-Item config\secrets.example.ini config\client_<name>.local.ini
+notepad config\client_<name>.local.ini
 ```
 
-在记事本中填入自己的交易密码、认证码，以及报备表的每日和每秒最大报单量，保存后关闭。复制模板和填写只需做一次，后续更新代码时保留这个本地文件；已有 `connection.local.ini` 时不要再次复制覆盖。随后执行：
+在记事本中填入该账号的 `[network]`(broker_id / user_id / 前置)、`[auth]`(app_id / password / auth_code)和 `[risk]`(每日/每秒报备量)，保存后关闭。每账号一份 `client_<name>.local.ini`，用 `--secrets` 切换。随后执行：
 
 ```powershell
-.\run_windows.bat --mode all
+# 连通性(认证→登录→资金查询→行情登录，只读)
+.\run_windows.bat --test connect --secrets config\client_<name>.local.ini
 ```
 
-`build_windows.bat` 会先检查两只本地 DLL，再自动寻找 Visual Studio 并调用 x64 编译器，不依赖 CMake。成功后生成 `build\bin\ctp_stock_connect.exe`，同时把两只 DLL 复制到该目录。源码中包含中文注释，编译采用 UTF-8 头文件副本。
+`build_windows.bat` 使用 CMake(自动经 vswhere 定位)分层编译，产出 `build\bin\ctp_stock_connect.exe` 与 `build\bin\ctp_long_vol.exe`，并把两只 DLL 复制到该目录。
 
-升级或重新解压工程后必须先重新编译，不能继续使用旧的 `build\bin`。编译完成后执行 `run_windows.bat --version`，Trader API 和 MD API 都应显示 `v3.7.5_CP_20251125  9:30:02.f7e78374`；若仍显示 3.7.0，说明运行目录中仍残留旧 DLL。
+## 命令体系(统一入口)
+
+统一入口 `ctp_stock_connect.exe --test NAME --secrets config\client_<name>.local.ini`：
+
+| `--test` | 类别 | 说明 |
+|---|---|---|
+| `offline` | 离线 | 风控/校验 fixture，不连柜台 |
+| `preflight` | 离线 | 配置+凭据检查 |
+| `connect` | 只读 | 交易认证/登录/资金 + 行情登录(默认) |
+| `instruments` | 只读 | 合约查询，导出 instruments.csv |
+| `today-orders` | 只读 | 当日委托/成交查询 |
+| `basic` | 实发 | 单次限价，`--order-goal cancel/fill` |
+| `manual-order` | 实发 | 对手价自动下单(买=卖一/卖=买一)，`--price` 可选 |
+| `risk` | 离线 | `--risk-action settings/trigger/trigger-second` 弹窗证据 |
+| `rate-live` | 实发 | 每秒限额 burst(每秒 1..10) |
+| `long-vol` | 实发 | 买入跨式(`ctp_long_vol.exe` 同源入口) |
+| `change-password` | 维护 | 改密 |
+
+实发命令要求 `--live` 且该账号 `[safety] enable_orders=true`。对手价下单无需 `--price`；显式 `--price` 则跳过行情带校验。退出码 `0=PASS / 1=FAIL·BLOCKED / 2=SKIP`。
 
 填好本地配置后，程序自动读取交易密码和 AuthCode，每次运行不再要求输入。认证码使用邮件中箭头右侧的值，不包含箭头或 APPID。只有必需凭据既未配置、也未通过环境变量提供时，程序才会隐藏输入提示；输入时不显示字符属于正常现象。日志保留完整账号以便登录截图核验，所以向他人发送日志前仍需检查内容。
 

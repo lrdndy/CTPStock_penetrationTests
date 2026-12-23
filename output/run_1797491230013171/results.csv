@@ -1,0 +1,3 @@
+test,status,detail
+"buy","FAIL","order insert rejected by counter"
+"buy","SKIP","order result failed; see log"

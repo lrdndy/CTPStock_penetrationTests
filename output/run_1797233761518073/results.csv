@@ -1,0 +1,2 @@
+test,status,detail
+"basic","FAIL","Live order requires [safety] enable_orders=true."

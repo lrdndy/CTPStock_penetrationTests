@@ -1,0 +1,3 @@
+test,status,detail
+"basic","FAIL","cancellation result timeout; residual order state UNKNOWN; check the counter immediately"
+"basic","SKIP","order result failed; see log"

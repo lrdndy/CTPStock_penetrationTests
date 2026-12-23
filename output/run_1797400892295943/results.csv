@@ -1,0 +1,2 @@
+test,status,detail
+"change-password","FAIL","New password must be 8 to 40 printable ASCII characters."

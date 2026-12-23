@@ -1,0 +1,2 @@
+test,status,detail
+"rate-live","FAIL","--max-orders must equal the configured per_second_max_order_count; no automatic budget increase."

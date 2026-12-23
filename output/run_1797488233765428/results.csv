@@ -1,0 +1,3 @@
+test,status,detail
+"buy","FAIL",""
+"buy","SKIP","order result failed; see log"

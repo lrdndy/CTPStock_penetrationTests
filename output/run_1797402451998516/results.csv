@@ -1,0 +1,3 @@
+test,status,detail
+"basic","FAIL","OnRspOrderInsert rejected the order"
+"basic","SKIP","order result failed; see log"

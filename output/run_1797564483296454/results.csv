@@ -1,0 +1,2 @@
+test,status,detail
+"self-trade-test","PASS","SELF_TRADE_NOT_TRIGGERED only one leg filled by external counterparty"

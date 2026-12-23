@@ -1,0 +1,10 @@
+{"time":"2026-12-14T09:31:34+08:00","event":"PROGRAM version=v0.5.0 test=connect"}
+{"time":"2026-12-14T09:31:34+08:00","event":"TRADER stage=connect START request_id=0 timeout_seconds=30"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER CALLBACK OnFrontConnected"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER stage=connect request_id=0 status=PASS front connected"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER stage=authenticate START request_id=1 timeout_seconds=30"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER request_id=1 immediate_rc=0 (submission only)"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER CALLBACK OnRspAuthenticate callback_request_id=1 is_last=1 ErrorID=8 ErrorMsg=CTP:前置不活跃"}
+{"time":"2026-12-14T09:31:54+08:00","event":"TRADER stage=authenticate request_id=1 status=FAIL asynchronous API error ErrorID=8 ErrorMsg=CTP:前置不活跃"}
+{"time":"2026-12-14T09:31:54+08:00","event":"FATAL Trader authentication failed."}
+{"time":"2026-12-14T09:31:54+08:00","event":"RESULT test=connect status=FAIL Trader authentication failed."}

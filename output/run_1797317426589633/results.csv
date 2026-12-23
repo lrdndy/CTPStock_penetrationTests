@@ -1,0 +1,2 @@
+test,status,detail
+"manual-order","FAIL","报单被风控拦截：daily_max_order_count"

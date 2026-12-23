@@ -1,0 +1,2 @@
+test,status,detail
+"connect","FAIL","Missing required configuration [network] broker_id"
